@@ -8,7 +8,7 @@ services:
     ports:
       - "5434:5432"
     volumes:
-      - bitly_db_data:/app/postgresql/data
+      - bitly_db_data:/var/lib/postgresql/data
     restart: always
   bitly:
     build: .
@@ -20,7 +20,8 @@ services:
     ports:
       - "4000:4000"
     environment:
-      DB_URL: ${DATABASE_URL} # postgres://${DB_USER}:${DB_PASSWORD}@bitly_db:5432/${DB_NAME}
+      DB_URL: postgres://${DB_USER}:${DB_PASSWORD}@bitly_db:5432/${DB_NAME}?schema=${SCHEMA}
+      NODE_OPTIONS: "--dns-result-order=ipv4first"
     volumes:
       - .:/app
     depends_on:
