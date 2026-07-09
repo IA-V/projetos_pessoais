@@ -4,6 +4,6 @@
 
 /src/generated/prisma
 
-prisma*
+prisma/
 
 /dist
