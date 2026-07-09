@@ -9,6 +9,6 @@ const app = express();
 app.use(express.json());
 app.use(baseRouter);
 
-app.listen(process.env.PORT, () => {
+app.listen(Number(process.env.PORT)!, '0.0.0.0', () => {
     console.log(`Bitly rodando! Porta: ${process.env.PORT}`);
 })

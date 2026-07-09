@@ -5,5 +5,3 @@ WORKDIR /app
 COPY package*.json tsconfig.json ./
 
 EXPOSE 4000
-
-CMD ["npm", "run", "dev"]

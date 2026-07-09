@@ -12,12 +12,12 @@ services:
     restart: always
   bitly:
     build: .
-    image: mrfuture22/bitly
     command: >
       sh -c "npm install &&
       if [ ! -f prisma/schema.prisma ]; then npx prisma init; fi &&
       npx prisma generate &&
-      npm run dev"
+      npm run build &&
+      npm run start"
     ports:
       - "4000:4000"
     environment:
