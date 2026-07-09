@@ -1,6 +1,6 @@
 import express from 'express';
 import dotenv from 'dotenv';
-import { baseRouter } from './routes/base.routes.ts';
+import { baseRouter } from './routes/base.routes.js';
 
 dotenv.config(); // Necessário para utilização de variáveis presentes no .env
 

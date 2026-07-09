@@ -12,6 +12,7 @@ services:
     restart: always
   bitly:
     build: .
+    image: mrfuture22/bitly
     command: >
       sh -c "npm install &&
       if [ ! -f prisma/schema.prisma ]; then npx prisma init; fi &&

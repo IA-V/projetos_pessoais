@@ -1,6 +1,6 @@
 import { Router, Request, Response } from 'express';
-import { shortenUrl } from '../url_shortener.ts';
-import { getAll, createData, getData } from '../db/prisma_client.ts';
+import { shortenUrl } from '../url_shortener.js';
+import { getAll, createData, getData } from '../db/prisma_client.js';
 
 const baseRouter: Router = Router();
 
