@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package jwt;
+
+Service Auth {
+    rpc Authenticate (UserData) returns (WebToken)
+    rpc Validate (WebToken) returns (UserData)
+}
+
+message UserData {
+    string email = 1;
+    string password = 2;
+}
+
+message WebToken {
+    string token = 1;
+}
