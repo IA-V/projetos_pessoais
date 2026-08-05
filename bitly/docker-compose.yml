@@ -1,6 +1,11 @@
 services:
   bitly_db:
     image: postgres:15-alpine
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512m
     environment:
       POSTGRES_USER: ${DB_USER}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
@@ -13,6 +18,11 @@ services:
   bitly:
     build: .
     image: mrfuture22/bitly
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512m
     command: >
       sh -c "npm install &&
       if [ ! -f prisma/schema.prisma ]; then npx prisma init; fi &&

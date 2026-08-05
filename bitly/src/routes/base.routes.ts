@@ -2,15 +2,28 @@ import { Router, Request, Response } from 'express';
 import { shortenUrl } from '../url_shortener.js';
 import { getAll, createData, getData } from '../db/prisma_client.js';
 
+import { authenticate, validate } from '../server.js';
+
 const baseRouter: Router = Router();
 
 const urlBasePath = `localhost:${process.env.PORT}/urls`;
 
-baseRouter.post('/urls', (req: Request, res: Response) => {
+baseRouter.post('/login', authenticate, (req: Request, res: Response) => {
+    const token = req.body.token;
+    
+    return res.status(200).json({
+        token
+    })
+});
+
+baseRouter.post('/urls', validate, (req: Request, res: Response) => {
     try {
         const originalUrl: string = req.body.original_url;    
         const expirationPeriod: string|null = req.body.expirationPeriod;
         const alias: string|null = req.body.alias;
+
+        const token: any = req.headers.token;
+        // Checar no BD se email e senha vindos do token estão corretos/existem
 
         // Verificar no BD se o alias já existe
         // se existir, retornar erro
@@ -86,6 +99,7 @@ baseRouter.get('/urls/:short_url', (req: Request, res: Response) => {
     
 });
 
+// Get all
 baseRouter.get('/urls', (req: Request, res: Response) => {
     getAll().then((data) => {
         return res.status(200).json(data);
